@@ -1,0 +1,13 @@
+# Compiled programs
+app
+main
+
+# Debug files made on Mac
+*.dSYM/
+
+# CMake output, used from stage 4
+build/
+
+# Mac and VS Code settings
+.DS_Store
+.vscode/
