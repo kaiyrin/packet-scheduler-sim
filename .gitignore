@@ -11,3 +11,6 @@ build/
 # Mac and VS Code settings
 .DS_Store
 .vscode/
+
+# Build directory
+build/
