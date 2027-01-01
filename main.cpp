@@ -7,7 +7,7 @@
 struct Phone {
     int waiting;       // KB not yet received
     std:: vector<int> signal; //KB fits into each slot, repeted when it ends
-    int kbPerSlot;     // KB that fit in one slot, depends on signal quality
+    int kbPerSlot = 0;     // KB that fit in one slot, depends on signal quality
     int received = 0;  // KB received so far
 };
 
@@ -103,6 +103,24 @@ int simulateStation(std::vector<Phone>& phones, Scheduler scheduler, int slots) 
     }
     return totalKBReceived;
 }
+/**
+ * @brief Jain = 1 / (1 + CV²)
+ * where CV is the coefficient of variation.
+ */
+double calculateFairness(const std::vector<Phone>& phones) {
+    double sum = 0.0;
+    double sumOfSquares = 0.0;
+    for (const Phone& phone : phones) {
+        sum += phone.received;
+        sumOfSquares += phone.received * phone.received;
+    }
+    if (sumOfSquares == 0.0) {
+        return 1.0;  // nobody received anything, and we can't divide by 0
+    }
+    return (sum * sum) / (phones.size() * sumOfSquares);
+}
+
+
 
 /// Prints a table with the result for each phone.
 void printSummary(const std::vector<Phone>& phones, int totalKBReceived) {
@@ -117,6 +135,8 @@ void printSummary(const std::vector<Phone>& phones, int totalKBReceived) {
                   << std::setw(14) << phones[i].waiting << "\n";
     }
     std::cout << "Total: " << totalKBReceived << " KB\n";
+    std::cout << "Fairness: " << std::fixed << std::setprecision(2)
+              << calculateFairness(phones) << "\n";
 }
 
 int main() {
